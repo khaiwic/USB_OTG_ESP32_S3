@@ -1,0 +1,12 @@
+CompileFlags:
+  Remove:
+    - -mlongcalls
+    - -fstrict-volatile-bitfields
+    - -fno-tree-switch-conversion
+    - -mtext-section-literals
+    - -mdisable-hardware-atomics
+    - -mfix-esp32-psram-cache-issue
+    - -freorder-blocks
+    - -free
+    - -fipa-pta
+    - -fno-shrink-wrap
