@@ -1,0 +1,47 @@
+services:
+  esp-idf:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        IDF_VERSION: ${IDF_VERSION:-v5.4}
+    image: usb-otg-esp32s3-idf:${IDF_VERSION:-v5.4}
+    container_name: usb-otg-esp32s3-idf
+    working_dir: /workspace
+
+    volumes:
+      # Mount toàn bộ repo (bao gồm firmware/host_flasher và firmware/target_app)
+      - .:/workspace
+      # Cache biên dịch C/C++, ESP Component Registry và PlatformIO packages/toolchains
+      - idf_ccache:/cache/ccache
+      - idf_component_cache:/cache/idf-components
+      - pio_core_cache:/cache/platformio
+
+    environment:
+      - IDF_CCACHE_ENABLE=1
+      - CCACHE_DIR=/cache/ccache
+      - IDF_COMPONENT_CACHE_PATH=/cache/idf-components
+      - PLATFORMIO_CORE_DIR=/cache/platformio
+      # Mặc định trên Windows: nạp/monitor qua cầu nối esp_rfc2217_server chạy trên Windows host
+      - ESPPORT=rfc2217://host.docker.internal:4000?ign_set_control
+      - ESPBAUD=460800
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    # Giữ container mở để thao tác tương tác (idf.py menuconfig, idf.py monitor)
+    stdin_open: true
+    tty: true
+
+    # --- Tùy chọn nếu chạy trên Linux hoặc Windows WSL2 đã gắn USB bằng usbipd-win ---
+    # Bỏ comment các dòng dưới (và xóa/đổi biến ESPPORT phía trên thành /dev/ttyUSB0 hoặc /dev/ttyACM0):
+    # devices:
+    #   - /dev/ttyUSB0:/dev/ttyUSB0
+    #   - /dev/ttyACM0:/dev/ttyACM0
+    # group_add:
+    #   - dialout
+
+volumes:
+  idf_ccache:
+  idf_component_cache:
+  pio_core_cache:

@@ -1,0 +1,16 @@
+# PlatformIO & ESP-IDF generated artifacts (machine-specific paths)
+.pio/
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+sdkconfig.esp32*
+dependencies.lock
+
+# IDE & OS local files
+.vscode/
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
